@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenith Lunch Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <h2>Zenith Lunch Management</h2>
+  <p>Camera Scanner Test</p>
+
+  <div id="reader" style="width:100%;"></div>
+  <h3 id="result">Waiting for scan...</h3>
+
+  <script>
+    const scanner = new Html5Qrcode("reader");
+
+    scanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 250, height: 150 } },
+      (decodedText) => {
+        document.getElementById("result").innerText =
+          "Barcode ID: " + decodedText;
+        scanner.stop();
+      }
+    ).catch(error => {
+      document.getElementById("result").innerText =
+        "Camera error: " + error;
+    });
+  </script>
+</body>
+</html>
